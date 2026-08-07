@@ -94,12 +94,12 @@ public class CandelabraTile : FurnitureTile, ILightTile
 				float shakeY = Utils.RandomInt(ref randSeed, -10, 1) * 0.35f;
 				var offset = new Vector2(shakeX, shakeY);
 
-				spriteBatch.Draw(texture, Helpers.GetTileOffset(i, j) + offset, source, (color with { A = 0 }) * 0.4f, 0, Vector2.Zero, 1, SpriteEffects.None, 0f);
+				spriteBatch.Draw(texture, Helpers.GetTilePosition(i, j) + offset, source, (color with { A = 0 }) * 0.4f, 0, Vector2.Zero, 1, SpriteEffects.None, 0f);
 			}
 		}
 		else
 		{
-			spriteBatch.Draw(texture, Helpers.GetTileOffset(i, j), source, Color.White, 0, Vector2.Zero, 1, SpriteEffects.None, 0);
+			spriteBatch.Draw(texture, Helpers.GetTilePosition(i, j), source, Color.White, 0, Vector2.Zero, 1, SpriteEffects.None, 0);
 		}
 	}
 }

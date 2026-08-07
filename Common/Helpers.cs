@@ -1,4 +1,5 @@
-﻿using Terraria.GameContent;
+﻿using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ObjectData;
 using TileHelper.Content;
@@ -8,21 +9,18 @@ namespace TileHelper.Common;
 /// <summary> Provides a selection of tile related helper methods. </summary>
 public static class Helpers
 {
-    /// <summary> Gets the top-leftmost tile of the multitile at the provided coordinates, based on <see cref="Tile.TileFrameX"/> and <see cref="Tile.TileFrameY"/>. </summary>
+    /// <summary> Gets the top-leftmost tile of the multitile at the provided coordinates, based on <see cref="Tile.TileFrameX"/> and <see cref="Tile.TileFrameY"/>, and <see cref="TileObjectData.TopLeft(int, int)"/>. </summary>
     public static (int, int) GetTopLeft(int i, int j)
     {
-        Tile tile = Main.tile[i, j];
-        int left = i - tile.TileFrameX / 18;
-        int top = j - tile.TileFrameY / 18;
-
-        return (left, top);
+        Point16 result = TileObjectData.TopLeft(i, j);
+        return (result.X, result.Y);
     }
 
     /// <summary> Safely gets the <see cref="ModItem"/> associated with the provided <paramref name="blockType"/>. </summary>
     public static bool TryGetBlockItem(ModBlockType blockType, out ModItem modItem) => blockType.Mod.TryFind(blockType.Name + "Item", out modItem);
 
     /// <summary> Gets the draw position of the tile at the provided coordinates. </summary>
-    public static Vector2 GetTileOffset(int i, int j)
+    public static Vector2 GetTilePosition(int i, int j)
     {
         TileObjectData data = TileObjectData.GetTileData(Main.tile[i, j]);
         Vector2 drawOffset = (data == null) ? Vector2.Zero : new Vector2(data.DrawXOffset, data.DrawYOffset);

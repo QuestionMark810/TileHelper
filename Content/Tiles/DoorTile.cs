@@ -102,10 +102,10 @@ public class DoorTile : FurnitureTile
         Color color = tile.IsTileFullbright ? Color.White : Lighting.GetColor(i, j);
         Rectangle source = new(offset.X + tile.TileFrameX, offset.Y + tile.TileFrameY, 16, frameHeight);
 
-		spriteBatch.Draw(Helpers.GetTileTextureValue(tile), Helpers.GetTileOffset(i, j), source, color, 0, Vector2.Zero, 1, 0, 0);
+		spriteBatch.Draw(Helpers.GetTileTextureValue(tile), Helpers.GetTilePosition(i, j), source, color, 0, Vector2.Zero, 1, 0, 0);
 
 		if (Main.InSmartCursorHighlightArea(i, j, out bool actuallySelected))
-			spriteBatch.Draw(TextureAssets.HighlightMask[tile.TileType].Value, Helpers.GetTileOffset(i, j), source, actuallySelected ? Color.Yellow : Color.Gray, 0, Vector2.Zero, 1, 0, 0);
+			spriteBatch.Draw(TextureAssets.HighlightMask[tile.TileType].Value, Helpers.GetTilePosition(i, j), source, actuallySelected ? Color.Yellow : Color.Gray, 0, Vector2.Zero, 1, 0, 0);
 	}
 
 	private static int GetFrameHeight(Tile tile)
@@ -207,8 +207,10 @@ public class AutoloadedDoorOpen(ModTile parentTile) : ModTile
 
 		TileObjectData.addTile(Type);
 
-		RegisterItemDrop(TileLoader.GetItemDropFromTypeAndStyle(ClosedType));
-		AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
+        if (Helpers.TryGetBlockItem(parentTile, out ModItem modItem))
+            RegisterItemDrop(modItem.Type);
+
+        AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
 		AddMapEntry(FurnitureTile.MapColor, Language.GetText("MapObject.Door"));
 
 		AdjTiles = [TileID.OpenDoor];

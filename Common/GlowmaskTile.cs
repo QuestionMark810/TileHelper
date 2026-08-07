@@ -108,7 +108,7 @@ public sealed class GlowmaskTile : GlobalTile
 
         int width = 16;
         int height = 16;
-        Vector2 position = Helpers.GetTileOffset(i, j);
+        Vector2 position = Helpers.GetTilePosition(i, j);
 
         if (tile.Slope == 0 && !tile.IsHalfBlock || Main.tileSolid[tile.TileType] && Main.tileSolidTop[tile.TileType]) //second one should be for platforms
             spriteBatch.Draw(texture, position, new Rectangle(frameX, frameY, width, height), color, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);

@@ -42,7 +42,7 @@ public static class DataStructures
             { nameof(BookcaseTile), static (modItem, ingredient) => modItem.CreateRecipe().AddIngredient(ingredient, 20).AddIngredient(ItemID.Book, 10).AddTile(TileID.Sawmill).Register() },
             { nameof(CandelabraTile), static (modItem, ingredient) => modItem.CreateRecipe().AddIngredient(ingredient, 5).AddIngredient(ItemID.Torch, 3).AddTile(TileID.Sawmill).Register() },
             { nameof(CandleTile), static (modItem, ingredient) => modItem.CreateRecipe().AddIngredient(ingredient, 4).AddIngredient(ItemID.Torch).AddTile(TileID.WorkBenches).Register() },
-            { nameof(ChairTile), static (modItem, ingredient) => modItem.CreateRecipe().AddIngredient(ingredient, 4).AddTile(TileID.Sawmill).Register() },
+            { nameof(ChairTile), static (modItem, ingredient) => modItem.CreateRecipe().AddIngredient(ingredient, 4).AddTile(TileID.WorkBenches).Register() },
             { nameof(ChandelierTile), static (modItem, ingredient) => modItem.CreateRecipe().AddIngredient(ingredient, 4).AddIngredient(ItemID.Torch, 4).AddIngredient(ItemID.Chain).AddTile(TileID.Anvils).Register() },
             { nameof(ChestTile), static (modItem, ingredient) => modItem.CreateRecipe().AddIngredient(ingredient, 8).AddRecipeGroup(RecipeGroupID.IronBar, 2).AddTile(TileID.WorkBenches).Register() },
             { nameof(ClockTile), static (modItem, ingredient) => modItem.CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 3).AddIngredient(ItemID.Glass, 6).AddIngredient(ingredient, 10).AddTile(TileID.Sawmill).Register() },
