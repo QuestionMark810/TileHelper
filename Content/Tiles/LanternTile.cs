@@ -1,21 +1,20 @@
-using TileHelper.Common;
 using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ObjectData;
+using TileHelper.Common;
+using static TileHelper.Common.ILightTile;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default lantern tile. </summary>
 [FurnitureType]
 public class LanternTile : FurnitureTile, ILightTile
 {
     /// <inheritdoc/>
-    public Vector3 Light { get; set; }
-
-    /// <inheritdoc/>
-    public bool DistortGlow { get; set; } = true;
+    public LightingSettings Settings { get; set; }
 
     /// <summary> Used to control physics effects in <see cref="AdjustMultiTileVineParameters"/>. </summary>
     public int? WindCycle { get; set; } = 1;
@@ -68,7 +67,7 @@ public class LanternTile : FurnitureTile, ILightTile
     /// <inheritdoc/>
     public override void GetTileFlameData(int i, int j, ref TileDrawing.TileFlameData tileFlameData)
     {
-        if (DistortGlow && Helpers.TryGetGlowmask(i, j, out Texture2D texture, out Color color))
+        if (Settings.Distorted && Helpers.TryGetGlowmask(i, j, out Texture2D texture, out Color color))
         {
             tileFlameData.flameSeed = Main.TileFrameSeed ^ (ulong)(((long)i << 32) | (uint)j);
             tileFlameData.flameTexture = texture;
@@ -101,7 +100,7 @@ public class LanternTile : FurnitureTile, ILightTile
     /// <inheritdoc/>
     public override void HitWire(int i, int j)
 	{
-		var data = TileObjectData.GetTileData(Type, 0);
+        TileObjectData data = TileObjectData.GetTileData(Type, 0);
 		int width = data.CoordinateFullWidth;
 
 		j -= Framing.GetTileSafely(i, j).TileFrameY / 18; //Move to the multitile's top
@@ -123,6 +122,9 @@ public class LanternTile : FurnitureTile, ILightTile
 		Tile tile = Main.tile[i, j];
 
 		if (tile.TileFrameX < 18 && tile.TileFrameY == 18)
-			(r, g, b) = (Light.X, Light.Y, Light.Z);
-	}
+        {
+            Vector3 light = Settings.Light;
+            (r, g, b) = (light.X, light.Y, light.Z);
+        }
+    }
 }

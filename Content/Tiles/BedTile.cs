@@ -9,9 +9,11 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default bed tile. </summary>
 [FurnitureType]
 public class BedTile : FurnitureTile
 {
+	/// <summary> Checks whether coordinates <paramref name="i"/> and <paramref name="j"/> cover the bottom half of the bed. </summary>
 	public static bool HoveringOverBottomSide(int i, int j)
 	{
 		var tile = Framing.GetTileSafely(i, j);

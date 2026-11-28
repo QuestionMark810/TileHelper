@@ -7,8 +7,13 @@ using Terraria.ID;
 
 namespace TileHelper.Common;
 
+/// <summary> Class to automatically handle glowmask drawing for types registered with <see cref="TileHelperSets.TileGlowmask"/>. </summary>
 public sealed class GlowmaskTile : GlobalTile
 {
+    /// <summary> Indicates a color influenced by tile coordinates <paramref name="i"/> and <paramref name="j"/>. </summary>
+    /// <param name="i"> Tile coordinate x. </param>
+    /// <param name="j"> Tile coordinate y. </param>
+    /// <returns></returns>
     public delegate Color CoordinateColor(int i, int j);
 
     /// <summary> Contains tile glowmask drawing information. </summary>
@@ -70,7 +75,7 @@ public sealed class GlowmaskTile : GlobalTile
     {
         if (TileHelperSets.TileGlowmask[typeCache] is Glowmask glowmask && glowmask != default)
         {
-            var tile = Main.tile[i, j];
+            Tile tile = Main.tile[i, j];
 
             if (tile.Slope == SlopeType.Solid && !tile.IsHalfBlock) //This method can't draw slopes
             {
@@ -81,7 +86,7 @@ public sealed class GlowmaskTile : GlobalTile
                 int addFrameY = 0;
 
                 TileLoader.SetAnimationFrame(typeCache, i, j, ref addFrameX, ref addFrameY);
-                var source = new Rectangle(tile.TileFrameX, tile.TileFrameY + addFrameY, 16, 16);
+                Rectangle source = new(tile.TileFrameX, tile.TileFrameY + addFrameY, 16, 16);
 
                 glowSourceRect = source;
             }
@@ -94,6 +99,7 @@ public sealed class GlowmaskTile : GlobalTile
         if (Helpers.TryGetGlowmask(i, j, out Texture2D texture, out Color color))
         {
             Tile tile = Main.tile[i, j];
+
             if (tile.Slope != SlopeType.Solid || tile.IsHalfBlock) //This method can draw slopes
                 DrawSlopedGlowmask(i, j, spriteBatch, texture, color);
         }

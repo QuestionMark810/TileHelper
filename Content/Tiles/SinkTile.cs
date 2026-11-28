@@ -6,6 +6,7 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default sink tile. </summary>
 [FurnitureType]
 public class SinkTile : FurnitureTile
 {

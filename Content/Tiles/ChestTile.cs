@@ -1,5 +1,4 @@
-﻿using TileHelper.Common;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -7,19 +6,38 @@ using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ObjectData;
+using TileHelper.Common;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default chest tile. </summary>
 [FurnitureType]
 public class ChestTile : FurnitureTile
 {
-	private static readonly Dictionary<int, int> KeyLookup = [];
+	///// <summary> The name of this tile when locked. </summary>
+	//public static LocalizedText LockedText { get; private set; }
+
+	/// <summary> The key item type registered with <see cref="MakeLocked(int)"/>. </summary>
+	public int KeyType
+	{
+		get
+		{
+			int result = KeyLookup.TryGetValue(Type, out int value) ? value : ItemID.None;
+			return result;
+		}
+	}
+
+    private static readonly Dictionary<int, int> KeyLookup = [];
 
     /// <inheritdoc/>
     public virtual LocalizedText MapEntry => ItemLoader.GetItem(ItemType)?.DisplayName;
 
-	/// <summary> Registers a key to use on this chest when locked. </summary>
-	public void MakeLocked(int keyItemType) => KeyLookup.Add(Type, keyItemType);
+	/// <summary> Registers a key to use on this chest when locked. Should be used in <see cref="ModType.SetStaticDefaults"/>. </summary>
+	public void MakeLocked(int keyItemType)
+	{
+        KeyLookup.Add(Type, keyItemType);
+        //LockedText = this.GetLocalization("Locked");
+    }
 
     /// <inheritdoc/>
     public override void SetStaticDefaults()
@@ -35,12 +53,12 @@ public class ChestTile : FurnitureTile
 		TileID.Sets.DisableSmartCursor[Type] = true;
 		TileID.Sets.IsAContainer[Type] = true;
 
-		AddObjectData();
+        base.SetStaticDefaults();
+
+        AddObjectData();
 		AddMapEntry(MapColor, MapEntry);
 
 		AdjTiles = [TileID.Containers];
-
-        base.SetStaticDefaults();
 	}
 
 	/// <summary> Adds the chest tile object data. </summary>
@@ -59,6 +77,9 @@ public class ChestTile : FurnitureTile
 		TileObjectData.addTile(Type);
 	}
 
+    ///// <inheritdoc/>
+    //public override ushort GetMapOption(int i, int j) => (ushort)(Main.tile[i, j].TileFrameX / 36);
+
     /// <inheritdoc/>
     public virtual string MapChestName(string name, int i, int j)
 	{
@@ -76,6 +97,23 @@ public class ChestTile : FurnitureTile
 
     /// <inheritdoc/>
     public override LocalizedText DefaultContainerName(int frameX, int frameY) => MapEntry;
+
+    /*/// <inheritdoc/>
+    public override LocalizedText DefaultContainerName(int frameX, int frameY)
+	{
+        int option = frameX / 36;
+        return this.GetLocalization("MapEntry" + option);
+    }*/
+
+    /*/// <inheritdoc/>
+    public override bool IsLockedChest(int i, int j) => Main.tile[i, j].TileFrameX / 36 == 1;
+
+    /// <inheritdoc/>
+    public override bool LockChest(int i, int j, ref short frameXAdjustment, ref bool manual)
+    {
+        int style = TileObjectData.GetTileStyle(Main.tile[i, j]);
+        return style == 0;
+    }*/
 
     /// <inheritdoc/>
     public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings) => true;

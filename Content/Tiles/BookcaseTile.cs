@@ -6,6 +6,7 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default bookcase tile. </summary>
 [FurnitureType]
 public class BookcaseTile : FurnitureTile
 {

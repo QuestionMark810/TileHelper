@@ -4,6 +4,7 @@ using Terraria.GameContent.Drawing;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default barrel tile. </summary>
 [FurnitureType]
 public class BarrelTile : ChestTile
 {

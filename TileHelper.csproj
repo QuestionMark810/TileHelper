@@ -1,16 +1,13 @@
-<Project Sdk="Tomat.Terraria.ModLoader.Sdk/2.1.1">
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- Import tModLoader mod properties -->
+	<Import Project="..\tModLoader.targets" />
 
 	<!-- General -->
 	<PropertyGroup>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
-
 		<TmlBuildPackageMod>false</TmlBuildPackageMod>
 		<TmlBuildUseDefaultModImpl>false</TmlBuildUseDefaultModImpl>
 	</PropertyGroup>
-
-	<!-- References -->
-	<ItemGroup>
-	  <Folder Include="Content\" />
-	</ItemGroup>
 
 </Project>

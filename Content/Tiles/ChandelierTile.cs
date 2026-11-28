@@ -5,9 +5,11 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ObjectData;
 using TileHelper.Common;
+using static TileHelper.Common.ILightTile;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default chandelier tile. </summary>
 [FurnitureType]
 public class ChandelierTile : FurnitureTile, ILightTile
 {
@@ -15,10 +17,7 @@ public class ChandelierTile : FurnitureTile, ILightTile
 	public virtual (int width, int count) AnchorDataOffsets => (1, 1);
 
     /// <inheritdoc/>
-    public Vector3 Light { get; set; }
-
-    /// <inheritdoc/>
-    public bool DistortGlow { get; set; } = true;
+    public LightingSettings Settings { get; set; }
 
 	/// <summary> Used to control physics effects in <see cref="AdjustMultiTileVineParameters"/>. </summary>
     public int? WindCycle { get; set; } = 1;
@@ -65,7 +64,7 @@ public class ChandelierTile : FurnitureTile, ILightTile
     /// <inheritdoc/>
     public override void GetTileFlameData(int i, int j, ref TileDrawing.TileFlameData tileFlameData)
     {
-        if (DistortGlow && Helpers.TryGetGlowmask(i, j, out Texture2D texture, out Color color))
+        if (Settings.Distorted && Helpers.TryGetGlowmask(i, j, out Texture2D texture, out Color color))
 		{
             tileFlameData.flameSeed = Main.TileFrameSeed ^ (ulong)(((long)i << 32) | (uint)j);
             tileFlameData.flameTexture = texture;
@@ -120,6 +119,9 @@ public class ChandelierTile : FurnitureTile, ILightTile
 		Tile tile = Main.tile[i, j];
 
 		if (tile.TileFrameX == 18 && tile.TileFrameY == 0)
-			(r, g, b) = (Light.X, Light.Y, Light.Z);
-	}
+        {
+            Vector3 light = Settings.Light;
+            (r, g, b) = (light.X, light.Y, light.Z);
+        }
+    }
 }

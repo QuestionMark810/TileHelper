@@ -32,6 +32,12 @@ public readonly record struct ArgumentCollection(HashSet<FurnitureTile> Argument
         m.Arguments.RemoveWhere(x => x.Name == subtract.Name);
         return m;
     }
+
+    public static ArgumentCollection operator -(ArgumentCollection m, string subtract)
+    {
+        m.Arguments.RemoveWhere(x => x.Name == subtract);
+        return m;
+    }
 }
 
 /// <summary> The core of TileUtils. </summary>
@@ -39,7 +45,7 @@ public class Autoloader : Mod
 {
     #region loader utils
     /// <summary> Gets all type arguments registered by this mod. </summary>
-    public static ArgumentCollection AllArgs(int dustType, Vector3 light, SoundStyle? hitSound = null, bool distortGlow = true)
+    public static ArgumentCollection AllArgs(int dustType, ILightTile.LightingSettings lightingSettings = default, SoundStyle? hitSound = null)
     {
         HashSet<FurnitureTile> result = [];
         foreach (Type type in FurnitureTypes)
@@ -52,14 +58,8 @@ public class Autoloader : Mod
             if (value.HitSound == SoundID.Dig) //If default
                 value.HitSound = hitSound ?? SoundID.Dig;
 
-            if (value is ILightTile iLightTile)
-            {
-                if (iLightTile.Light == default) //If default
-                    iLightTile.Light = light;
-
-                if (iLightTile.DistortGlow == true) //If default
-                    iLightTile.DistortGlow = distortGlow;
-            }
+            if (value is ILightTile iLightTile && iLightTile.Settings == default) //If default
+                iLightTile.Settings = lightingSettings;
 
             result.Add(value);
         }
@@ -101,9 +101,9 @@ public class Autoloader : Mod
     /// For example, a stone-themed set might use the value "ModName.Content.Tiles.Stone", where the keyword "Stone" will be affixed before every furniture type. </param>
     /// <param name="arguments"> The types of furniture tiles to be loaded and with which characteristics.<para/>
     /// Use <see cref="AllArgs"/> and <see cref="NoArgs"/> to assist this process, or create your own <see cref="ArgumentCollection"/>.<br/>
-    /// Furniture types can be revoked or added using basic signs, alongside the template tile name.<para/>
+    /// Furniture types can be revoked or added using basic signs, alongside the template tile name or instance.<para/>
     /// For example, you can use the following:
-    /// <code>AllArgs(DustID.Marble, new(0.75f, 0.75f, 0.95f), distortGlow: false) - new BarrelTile() + new UniqueFurnitureTile()</code></param>
+    /// <code>AllArgs(DustID.Marble, new(0.75f, 0.75f, 0.95f), distortGlow: false) - new BarrelTile() - nameof(BenchTile) + new UniqueFurnitureTile()</code></param>
     /// <param name="ingredient"> The primary ingredient used in crafting. If <see cref="ItemID.None"/>, no recipe will be created for any item. </param>
     /// <param name="loadItems"> Whether this set should autoload an item for each tile. </param>
     public static void LoadFurnitureSet(string fullName, ArgumentCollection arguments, int ingredient = ItemID.None, bool loadItems = true)

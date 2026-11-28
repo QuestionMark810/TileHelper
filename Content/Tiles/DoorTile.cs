@@ -10,6 +10,7 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default door tile. </summary>
 [FurnitureType]
 public class DoorTile : FurnitureTile
 {

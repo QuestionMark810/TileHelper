@@ -7,6 +7,7 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default clock tile. </summary>
 [FurnitureType]
 public class ClockTile : FurnitureTile
 {

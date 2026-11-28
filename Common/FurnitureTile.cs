@@ -1,4 +1,6 @@
 ﻿using System;
+using Terraria.GameContent.Drawing;
+using Terraria.ObjectData;
 
 namespace TileHelper.Common;
 
@@ -6,13 +8,48 @@ namespace TileHelper.Common;
 [AttributeUsage(AttributeTargets.Class, Inherited = false)]
 public class FurnitureTypeAttribute : Attribute;
 
-/// <summary> Applied to tile types which emit light and use a glowmask by extension. </summary>
+/// <summary> Indicates tile types which emit light and use a glowmask by extension. </summary>
 public interface ILightTile
 {
-    /// <summary> The light level to be emitted by this tile. </summary>
-    public Vector3 Light { get; set; }
-    /// <summary> Whether this tile's glowmask should be distorted, like flame visuals. </summary>
-    public bool DistortGlow { get; set; }
+    /// <summary> </summary>
+    /// <param name="Light"> The light level to be emitted by this tile. </param>
+    /// <param name="Distorted"> Whether this tile's glowmask should be distorted, like vanilla flame visuals. </param>
+    public readonly record struct LightingSettings(Vector3 Light, bool Distorted = true);
+
+    /// <summary> The lighting configuration of this tile. </summary>
+    public LightingSettings Settings { get; set; }
+
+    /// <summary> Draws a glowmask with optional distortion.<br/>
+    /// Intended for use in <see cref="ModBlockType.PostDraw"/>. </summary>
+    public static void PostDrawGlowmask(SpriteBatch spriteBatch, int i, int j, bool distorted = false)
+    {
+        Tile tile = Main.tile[i, j];
+
+        if (!TileDrawing.IsVisible(tile) || !Helpers.TryGetGlowmask(i, j, out Texture2D texture, out Color color))
+            return;
+
+        TileObjectData data = TileObjectData.GetTileData(tile);
+        int coordHeight = tile.TileFrameY / data.CoordinateFullHeight;
+        int height = coordHeight < data.CoordinateHeights.Length ? data.CoordinateHeights[coordHeight] : 1;
+        Rectangle source = new(tile.TileFrameX, tile.TileFrameY, 16, height);
+
+        if (distorted)
+        {
+            ulong randSeed = Main.TileFrameSeed ^ (ulong)((long)j << 32 | (uint)i);
+            for (int c = 0; c < 7; c++) //Draw our glowmask with a randomized position
+            {
+                float shakeX = Utils.RandomInt(ref randSeed, -10, 11) * 0.15f;
+                float shakeY = Utils.RandomInt(ref randSeed, -10, 1) * 0.35f;
+                Vector2 offset = new(shakeX, shakeY);
+
+                spriteBatch.Draw(texture, Helpers.GetTilePosition(i, j) + offset, source, (color with { A = 0 }) * 0.4f, 0, Vector2.Zero, 1, SpriteEffects.None, 0f);
+            }
+        }
+        else
+        {
+            spriteBatch.Draw(texture, Helpers.GetTilePosition(i, j), source, Color.White, 0, Vector2.Zero, 1, SpriteEffects.None, 0);
+        }
+    }
 }
 
 public abstract class FurnitureTile : ModTile

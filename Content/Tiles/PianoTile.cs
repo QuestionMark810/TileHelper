@@ -6,6 +6,7 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default piano tile. </summary>
 [FurnitureType]
 public class PianoTile : FurnitureTile
 {

@@ -9,6 +9,7 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default chair tile. </summary>
 [FurnitureType]
 public class ChairTile : FurnitureTile
 {

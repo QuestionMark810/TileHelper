@@ -9,6 +9,7 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default bench tile. </summary>
 [FurnitureType]
 public class BenchTile : FurnitureTile
 {

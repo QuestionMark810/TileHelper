@@ -9,6 +9,7 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default toilet tile. </summary>
 [FurnitureType]
 public class ToiletTile : FurnitureTile
 {

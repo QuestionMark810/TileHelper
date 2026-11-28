@@ -9,6 +9,7 @@ using Terraria.ObjectData;
 
 namespace TileHelper.Content.Tiles;
 
+/// <summary> A default sofa tile. </summary>
 [FurnitureType]
 public class SofaTile : FurnitureTile
 {
